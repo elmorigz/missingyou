@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Girlfriend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd1dc 0%, #fff0f5 100%);
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            opacity: 0;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #ff1493;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 3s infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.8em;
+            color: #ff69b4;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .flowers-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .flower {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .flower:hover {
+            transform: scale(1.1);
+        }
+        
+        .petal {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .petal:nth-child(1) { 
+            top: 0; 
+            left: 45px; 
+            animation-delay: 0s;
+        }
+        .petal:nth-child(2) { 
+            top: 45px; 
+            left: 0; 
+            animation-delay: 0.5s;
+        }
+        .petal:nth-child(3) { 
+            top: 45px; 
+            left: 90px; 
+            animation-delay: 1s;
+        }
+        .petal:nth-child(4) { 
+            top: 90px; 
+            left: 45px; 
+            animation-delay: 1.5s;
+        }
+        
+        .center {
+            position: absolute;
+            top: 45px;
+            left: 45px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd700 0%, #ff8c00 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .stem {
+            position: absolute;
+            bottom: -60px;
+            left: 70px;
+            width: 10px;
+            height: 60px;
+            background: linear-gradient(to bottom, #228b22 0%, #32cd32 100%);
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .message p {
+            font-size: 1.5em;
+            color: #ff1493;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #ff69b4;
+            margin-top: 30px;
+        }
+        
+        .hearts-footer {
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #ff69b4;
+            animation: fadeInOut 3s infinite;
+        }
+        
+        .secret-message {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+        }
+        
+        .reveal-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .reveal-btn:hover {
+            background: #ff1493;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px #ffd700; }
+            100% { box-shadow: 0 0 20px #ff8c00; }
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+            }
+            
+            .subtitle {
+                font-size: 1.4em;
+            }
+            
+            .flower {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .petal {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .petal:nth-child(1) { left: 35px; }
+            .petal:nth-child(2) { top: 35px; }
+            .petal:nth-child(3) { top: 35px; left: 70px; }
+            .petal:nth-child(4) { top: 70px; left: 35px; }
+            
+            .center {
+                top: 35px;
+                left: 35px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .stem {
+                left: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>To My Beautiful Girlfriend</h1>
+        <p class="subtitle">You are the most precious flower in my garden of life</p>
+        
+        <div class="flowers-container">
+            <div class="flower" id="flower1">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+                <div class="stem"></div>
+            </div>
+            <div class="flower" id="flower2">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+                <div class="stem"></div>
+            </div>
+            <div class="flower" id="flower3">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+                <div class="stem"></div>
+            </div>
+        </div>
+        
+        <div class="message">
+            <p>Every day with you is a blessing. Your smile brightens my world, your laughter is my favorite melody, and your love is the greatest gift I've ever received.</p>
+            <p>Like these flowers, our love continues to bloom and grow more beautiful with each passing day.</p>
+            <p class="signature">With all my love, always and forever</p>
+        </div>
+        
+        <button class="reveal-btn" id="revealBtn">Click for a special message</button>
+        
+        <div class="secret-message" id="secretMessage">
+            <p>No matter how many flowers bloom in spring, none could ever compare to your beauty. You are my everything.</p>
+            <p>I love you more than words can express.</p>
+        </div>
+        
+        <div class="hearts-footer">
+            ❤️ Made with love just for you ❤️
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random properties
+                const size = Math.random() * 15 + 10;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 4 + 3;
+                
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${left}vw`;
+                heart.style.animation = `fadeInOut ${duration}s infinite ${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Add flower click effects
+        function setupFlowerInteractions() {
+            const flowers = document.querySelectorAll('.flower');
+            
+            flowers.forEach(flower => {
+                flower.addEventListener('click', function() {
+                    // Create burst effect
+                    for (let i = 0; i < 8; i++) {
+                        createPetalBurst(this);
+                    }
+                    
+                    // Add a temporary glow effect
+                    this.style.boxShadow = '0 0 20px #ff69b4';
+                    setTimeout(() => {
+                        this.style.boxShadow = 'none';
+                    }, 500);
+                });
+            });
+        }
+        
+        // Create petal burst effect
+        function createPetalBurst(flower) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // Random properties
+            const size = Math.random() * 30 + 20;
+            const angle = Math.random() * 360;
+            const distance = Math.random() * 100 + 50;
+            const duration = Math.random() * 1 + 0.5;
+            
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.background = 'linear-gradient(135deg, #ff69b4 0%, #ff1493 100%)';
+            petal.style.position = 'absolute';
+            petal.style.top = '50%';
+            petal.style.left = '50%';
+            petal.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+            petal.style.animation = `none`;
+            petal.style.zIndex = '10';
+            
+            flower.appendChild(petal);
+            
+            // Animate the burst
+            setTimeout(() => {
+                const rad = angle * (Math.PI / 180);
+                const x = Math.cos(rad) * distance;
+                const y = Math.sin(rad) * distance;
+                
+                petal.style.transition = `all ${duration}s ease-out`;
+                petal.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${angle}deg)`;
+                petal.style.opacity = '0';
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (flower.contains(petal)) {
+                        flower.removeChild(petal);
+                    }
+                }, duration * 1000);
+            }, 10);
+        }
+        
+        // Reveal secret message
+        function setupSecretMessage() {
+            const revealBtn = document.getElementById('revealBtn');
+            const secretMessage = document.getElementById('secretMessage');
+            
+            revealBtn.addEventListener('click', function() {
+                secretMessage.style.display = 'block';
+                revealBtn.style.display = 'none';
+                
+                // Create additional hearts when revealing the message
+                for (let i = 0; i < 10; i++) {
+                    createHeartBurst();
+                }
+            });
+        }
+        
+        // Create heart burst effect
+        function createHeartBurst() {
+            const heartsContainer = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Random properties
+            const size = Math.random() * 20 + 15;
+            const startX = 50 + (Math.random() * 20 - 10);
+            const startY = 50 + (Math.random() * 20 - 10);
+            const endX = startX + (Math.random() * 40 - 20);
+            const endY = startY - (Math.random() * 30 + 20);
+            const duration = Math.random() * 2 + 1;
+            
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.left = `${startX}vw`;
+            heart.style.top = `${startY}vh`;
+            heart.style.opacity = '1';
+            heart.style.animation = 'none';
+            
+            heartsContainer.appendChild(heart);
+            
+            // Animate the heart
+            setTimeout(() => {
+                heart.style.transition = `all ${duration}s ease-out`;
+                heart.style.left = `${endX}vw`;
+                heart.style.top = `${endY}vh`;
+                heart.style.opacity = '0';
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (heartsContainer.contains(heart)) {
+                        heartsContainer.removeChild(heart);
+                    }
+                }, duration * 1000);
+            }, 10);
+        }
+        
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            createHearts();
+            setupFlowerInteractions();
+            setupSecretMessage();
+        });
+    </script>
+</body>
+</html>
